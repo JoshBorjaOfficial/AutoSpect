@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>AutoSpec | Catálogo automotriz</title>
+        <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
+        <link rel="stylesheet" href="css/estilos.css">
+    </head>
+    <body>
+        <header>
+            <a class="logo" href="#inicio"><span class="mark">A/</span> AUTOSPEC<span class="accent">.</span></a>
+            <nav>
+                <a href="#catalogo">Explorar catálogo</a>
+                <button id="tema" type="button" aria-label="Cambiar tema">☼ Tema</button>
+            </nav>
+        </header>
+        <main id="inicio">
+            <section class="hero">
+                <div>
+                    <p class="eyebrow"><span class="dot"></span> AUTOMOTIVE INTELLIGENCE / 01</p>
+                    <h1>Ingeniería en<br><em>movimiento.</em></h1>
+                    <p class="intro">Seis fabricantes. Distintas filosofías. Una plataforma para explorar la tecnología y el rendimiento automotriz.</p>
+                    <a class="primary" href="#catalogo">Explorar vehículos ↓</a>
+                </div>
+                <div class="visual" aria-hidden="true">
+                    <svg viewBox="0 0 600 280">
+                        <defs>
+                            <linearGradient id="body">
+                                <stop stop-color="#19354a"/>
+                                <stop offset="1" stop-color="#08131f"/>
+                            </lineargradient>
+                        </defs>
+                        <path d="M25 220H575 M60 240H540 M100 260H500" stroke="#48e6d0" opacity=".2" fill="none"/>
+                        <path d="M35 182 L65 145 155 125 230 65 Q310 42 380 75 L455 128 535 145 570 182 562 211 35 211Z" fill="url(#body)" stroke="#67f4df" stroke-width="2"/>
+                        <path d="M175 125 244 77 304 66 304 125Z M319 66 370 82 430 125 319 125Z" fill="#09111c" stroke="#5296a8"/>
+                        <path d="M42 177 120 165 M485 165 563 178 M155 150H450" stroke="#67f4df" stroke-width="3"/>
+                        <g fill="#08111c" stroke="#7c9cae" stroke-width="3">
+                            <circle cx="135" cy="210" r="43"/>
+                            <circle cx="475" cy="210" r="43"/>
+                        </g>
+                        <g fill="none" stroke="#67f4df" stroke-width="2">
+                            <circle cx="135" cy="210" r="25"/>
+                            <circle cx="475" cy="210" r="25"/>
+                        </g>
+                    </svg>
+                    <span>DESIGN STUDY / 001</span>
+                </div>
+            </section>
+            <section class="stats" aria-label="Indicadores">
+                <article>
+                    <small>VEHÍCULOS</small>
+                    <strong id="total">—</strong>
+                    <span>Registros del catálogo</span>
+                </article>
+                <article>
+                    <small>FABRICANTES</small>
+                    <strong id="marcas">—</strong>
+                    <span>Marcas internacionales</span>
+                </article>
+                <article>
+                    <small>POTENCIA MÁXIMA</small>
+                    <strong id="potencia">—</strong>
+                    <span>HP en el catálogo</span>
+                </article>
+                <article>
+                    <small>RESULTADOS</small>
+                    <strong id="resultados">—</strong>
+                    <span>Vehículos filtrados</span>
+                </article>
+            </section>
+            <section class="panel" id="catalogo">
+                <p class="eyebrow">01 / BASE DE DATOS</p>
+                <h2>Catálogo automotriz</h2>
+                <p class="muted">Filtra, ordena y selecciona un vehículo para consultar su ficha técnica.</p>
+                <div class="filters">
+                    <label>
+                        Fabricante
+                        <select id="marca">
+                            <option value="">Todas las marcas</option>
+                        </select>
+                    </label>
+                    <label>
+                        Propulsión
+                        <select id="propulsion">
+                            <option value="">Todas las motorizaciones</option>
+                        </select>
+                    </label>
+                    <button id="reset" type="button">Restablecer</button>
+                    <button id="exportar" type="button">Exportar CSV ↓</button>
+                </div>
+                <p id="estado" role="status"></p>
+                <p class="hint">↔ Desliza horizontalmente para consultar todas las especificaciones.</p>
+                <table id="autos" class="display">
+                    <caption>Catálogo de vehículos | Borja Hernández Joshua</caption>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Año</th>
+                            <th>Categoría</th>
+                            <th>Motor</th>
+                            <th>Propulsión</th>
+                            <th>HP</th>
+                            <th>Torque (Nm)</th>
+                            <th>Transmisión</th>
+                            <th>Tracción</th>
+                            <th>km/h</th>
+                            <th>0–100 (s)</th>
+                            <th>Precio MXN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <p class="note">Datos ilustrativos y aproximados para fines académicos. No son fichas oficiales ni cotizaciones vigentes.</p>
+            </section>
+        </main>
+        <dialog id="ficha">
+            <div class="dialogtop">
+                <p class="eyebrow">FICHA TÉCNICA</p>
+                <button id="cerrar" aria-label="Cerrar ficha">✕</button>
+            </div>
+            <h2 id="nombreAuto"></h2>
+            <div id="detalle">
+            </div>
+        </dialog>
+        <footer>
+            <div class="logo">
+                AUTOSPEC
+                <span class="accent">.</span>
+            </div>
+            <div>
+                <strong>Borja Hernández Joshua</strong>
+                <p>Programación Web 1 · Grupo 1557</p>
+            </div>
+            <span>HTML / CSS / JSON / DATATABLES</span>
+        </footer>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+        <script src="js/tabla.js"></script>
+    </body>
+</html>
